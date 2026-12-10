@@ -49,6 +49,7 @@ export default function RootLayout() {
           <Stack.Screen name="feedback" />
           <Stack.Screen name="vue-hub" />
           <Stack.Screen name="vue-web" />
+          <Stack.Screen name="article" />
         </Stack>
         {appState === "splash" && (
           <CustomSplashScreen onDone={handleSplashDone} />

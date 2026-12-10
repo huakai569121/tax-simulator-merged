@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 
@@ -61,6 +62,7 @@ interface Article {
 }
 
 export default function NewsSection() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState(0);
   const articles = ARTICLES_BY_TAB[activeTab] || [];
 
@@ -85,7 +87,7 @@ export default function NewsSection() {
       {/* Articles */}
       <View style={styles.articleList}>
         {articles.map((article, index) => (
-          <TouchableOpacity key={index} style={styles.articleCard} activeOpacity={0.7}>
+          <TouchableOpacity key={index} style={styles.articleCard} activeOpacity={0.7} onPress={() => router.push({ pathname: '/article', params: { title: article.title, date: article.date } } as any)}>
             {article.layout === 'text-left' ? (
               <>
                 <View style={styles.articleTextBlock}>
@@ -122,7 +124,7 @@ export default function NewsSection() {
       </View>
 
       {/* View more */}
-      <TouchableOpacity style={styles.viewMore}>
+      <TouchableOpacity style={styles.viewMore} onPress={() => router.push('/vue-hub' as any)}>
         <Text style={styles.viewMoreText}>查看更多</Text>
         <MaterialCommunityIcons name="chevron-right" size={16} color={Colors.textTertiary} />
       </TouchableOpacity>

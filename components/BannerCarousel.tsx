@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, useWindowDimensions, NativeSyntheticEvent, NativeScrollEvent, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
@@ -18,6 +19,7 @@ const BANNERS = [
 ];
 
 export default function BannerCarousel() {
+  const router = useRouter();
   const { width } = useWindowDimensions();
   const bannerWidth = width - 32;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -41,7 +43,7 @@ export default function BannerCarousel() {
         contentContainerStyle={{ gap: 0 }}
       >
         {BANNERS.map((banner, index) => (
-          <TouchableOpacity key={index} activeOpacity={0.9}>
+          <TouchableOpacity key={index} activeOpacity={0.9} onPress={() => router.push({ pathname: '/article', params: { title: banner.title } } as any)}>
             <LinearGradient
               colors={[...banner.gradient]}
               start={{ x: 0, y: 0 }}

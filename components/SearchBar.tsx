@@ -1,15 +1,17 @@
+import { useRouter } from 'expo-router';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 
 export default function SearchBar() {
+  const router = useRouter();
   return (
     <View style={styles.container}>
-      <View style={styles.searchBox}>
+      <TouchableOpacity style={styles.searchBox} onPress={() => router.push('/vue-hub' as any)}>
         <Ionicons name="search" size={18} color={Colors.textTertiary} />
-        <Text style={styles.placeholder}>请输入想搜索的功能/服务</Text>
-      </View>
-      <TouchableOpacity style={styles.scanBtn}>
+        <Text style={styles.placeholder}>请输入您想搜索的功能/服务</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.scanBtn} onPress={() => router.push('/vue-hub' as any)}>
         <Ionicons name="scan-outline" size={22} color={Colors.textPrimary} />
       </TouchableOpacity>
     </View>
