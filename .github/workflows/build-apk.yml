@@ -1,0 +1,61 @@
+name: Build merged APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Vue deps and build
+        working-directory: vue-src
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+
+      - name: Install RN deps (Expo picks compatible webview version)
+        run: |
+          npm install --legacy-peer-deps
+          npx expo install react-native-webview
+
+      - name: Expo prebuild (generate android project)
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Inject Vue build into native assets
+        run: |
+          mkdir -p android/app/src/main/assets/vue-dist
+          if [ -f vue-src/dist/index.html ]; then
+            cp -R vue-src/dist/. android/app/src/main/assets/vue-dist/
+          else
+            echo "Vue dist missing, using committed fallback assets"
+            cp -R vue-web-assets/. android/app/src/main/assets/vue-dist/
+          fi
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: merged-tax-app-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

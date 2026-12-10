@@ -1,0 +1,1 @@
+import{_ as s,o as t,h as a,i as _,z as o}from"./index-d876f80a.js";const n={},c={class:"h-container"},d={class:"title"};function r(e,i){return t(),a("div",c,[_("div",d,[o(e.$slots,"default",{},void 0,!0)])])}const f=s(n,[["render",r],["__scopeId","data-v-65a4da7f"]]);export{f as H};
