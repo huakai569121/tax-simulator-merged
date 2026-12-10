@@ -11,7 +11,7 @@ export default function SpecialDeductionCard() {
   return (
     <View style={styles.wrapper}>
       <Text style={styles.sectionTitle}>重点服务推荐</Text>
-      <LinearGradient colors={['#F2665B', '#D8281C']} style={styles.card}>
+      <LinearGradient colors={['#4DA0FF', '#2B77E8']} style={styles.card}>
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>
             <MaterialCommunityIcons name="fire" size={20} color="#FFD54A" />

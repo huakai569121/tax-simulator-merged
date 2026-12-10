@@ -7,7 +7,6 @@ import {
   ScrollView,
   Dimensions,
   Alert,
-  ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -77,11 +76,10 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        {/* Official red header background */}
-        <ImageBackground
-          source={require('@/assets/official/profile-bg-cj.37995df.png')}
+        {/* Blue gradient header background */}
+        <LinearGradient
+          colors={['#2B7BF5', '#1B5FD9']}
           style={styles.headerBg}
-          resizeMode="cover"
         />
 
         {/* Avatar */}
