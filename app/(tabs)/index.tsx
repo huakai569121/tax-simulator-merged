@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useAppState } from '@/app/_layout';
 import { Colors } from '@/constants/colors';
 import HomeSkeletonScreen from '@/components/HomeSkeletonScreen';
@@ -19,14 +20,19 @@ export default function HomeScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <View style={styles.container}>
+      <LinearGradient colors={['#4A90E8', '#5AA0F0']} style={styles.topArea}>
+        <SafeAreaView edges={['top']} style={styles.safe}>
+          <SearchBar />
+          <AnnouncementBanner />
+        </SafeAreaView>
+      </LinearGradient>
+
       <ScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        <SearchBar />
-        <AnnouncementBanner />
         <AnnualTaxCard />
         <SpecialDeductionCard />
         <ServiceCards />
@@ -34,22 +40,15 @@ export default function HomeScreen() {
         <NewsSection />
         <View style={styles.bottomSpacer} />
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.pageBg,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: 20,
-  },
-  bottomSpacer: {
-    height: 20,
-  },
+  container: { flex: 1, backgroundColor: Colors.pageBg },
+  topArea: { paddingBottom: 12 },
+  safe: { width: '100%' },
+  scrollView: { flex: 1, backgroundColor: Colors.pageBg },
+  scrollContent: { paddingTop: 4, paddingBottom: 20 },
+  bottomSpacer: { height: 20 },
 });

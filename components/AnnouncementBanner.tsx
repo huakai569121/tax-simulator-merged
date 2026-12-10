@@ -20,7 +20,6 @@ export default function AnnouncementBanner() {
           <Ionicons name="volume-medium" size={18} color="#D46B08" />
         </View>
         <Text style={styles.text} numberOfLines={1}>{announcement}</Text>
-        <Ionicons name="chevron-forward" size={16} color="#D46B08" />
       </TouchableOpacity>
 
       <Modal visible={editOpen} transparent animationType="fade" onRequestClose={() => setEditOpen(false)}>

@@ -1,20 +1,20 @@
 import { useRef, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, useWindowDimensions, NativeSyntheticEvent, NativeScrollEvent, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
+import { View, Text, StyleSheet, ScrollView, useWindowDimensions, NativeSyntheticEvent, NativeScrollEvent, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 
 const BANNERS = [
   {
+    title: '专项附加扣除',
+    subtitle: '填报指南 快速了解',
+    gradient: ['#F0935A', '#E8643C'] as const,
+  },
+  {
     title: '经营所得申报功能介绍',
     subtitle: '业务详情 快速了解',
     gradient: ['#2B7BF5', '#1B5FD9'] as const,
-  },
-  {
-    title: '个税年度汇算指南',
-    subtitle: '轻松完成年度汇算',
-    gradient: ['#0D9488', '#047857'] as const,
   },
 ];
 
@@ -43,7 +43,7 @@ export default function BannerCarousel() {
         contentContainerStyle={{ gap: 0 }}
       >
         {BANNERS.map((banner, index) => (
-          <TouchableOpacity key={index} activeOpacity={0.9} onPress={() => router.push({ pathname: '/article', params: { title: banner.title } } as any)}>
+          <TouchableOpacity key={index} activeOpacity={0.9} onPress={() => router.push({ pathname: '/article', params: { title: BANNERS[index].title } } as any)}>
             <LinearGradient
               colors={[...banner.gradient]}
               start={{ x: 0, y: 0 }}

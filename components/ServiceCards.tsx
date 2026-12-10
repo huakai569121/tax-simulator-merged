@@ -1,7 +1,13 @@
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, useWindowDimensions } from 'react-native';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Colors } from '@/constants/colors';
+
+const ICONS = [
+  require('@/assets/official/home_tax_icon@3x.464031e.png'),
+  require('@/assets/official/home_query_icon@3x.bca0a2d.png'),
+  require('@/assets/official/home_service_icon@3x.9530048.png'),
+  require('@/assets/official/home_feature_icon@3x.f2aed8c.png'),
+];
 
 const SERVICES = [
   {
@@ -61,9 +67,7 @@ export default function ServiceCards() {
           activeOpacity={0.7}
           onPress={() => item.route ? router.push(item.route as any) : null}
         >
-          <View style={[styles.iconCircle, { backgroundColor: item.iconBg }]}>
-            <MaterialCommunityIcons name={item.iconName} size={24} color={item.iconColor} />
-          </View>
+          <Image source={ICONS[index % ICONS.length]} style={styles.iconCircle} resizeMode="contain" />
           <Text style={styles.cardTitle} numberOfLines={2}>{item.title}</Text>
           <Text style={styles.cardDesc} numberOfLines={2}>{item.desc}</Text>
           <Text style={styles.cardLink}>{item.link}</Text>
@@ -87,11 +91,8 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   iconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: 44,
+    height: 44,
     marginBottom: 10,
   },
   cardTitle: {

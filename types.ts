@@ -103,7 +103,7 @@ export const emptyData = (): AppData => ({
   deductions: [],
   yearStart: 2026,
   yearEnd: 2026,
-  announcement: '关于近期假退税宣传的温馨提示',
+  announcement: '国家税务总局关于2025年度个人所得税综合所得汇算清缴事项的公告',
   vatIncomeManual: null,
   vatTaxManual: null,
 });
