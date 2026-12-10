@@ -1,21 +1,16 @@
-import { useRef, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, useWindowDimensions, NativeSyntheticEvent, NativeScrollEvent, TouchableOpacity } from 'react-native';
+import { useState } from 'react';
+import {
+  View, ImageBackground, StyleSheet, ScrollView, useWindowDimensions,
+  NativeSyntheticEvent, NativeScrollEvent, TouchableOpacity,
+} from 'react-native';
 import { useRouter } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 
 const BANNERS = [
-  {
-    title: '经营所得申报功能介绍',
-    subtitle: '业务详情 快速了解',
-    gradient: ['#2B7BF5', '#1B5FD9'] as const,
-  },
-  {
-    title: '个税年度汇算指南',
-    subtitle: '轻松完成年度汇算',
-    gradient: ['#0D9488', '#047857'] as const,
-  },
+  { title: '经营所得申报功能介绍', image: require('@/assets/official/banner1@3x.406737e.png') },
+  { title: '个税年度汇算指南', image: require('@/assets/official/banner2@3x.06d7e90.png') },
+  { title: '专项附加扣除填报指南', image: require('@/assets/official/banner3@3x.810b688.png') },
+  { title: '个人所得税政策解读', image: require('@/assets/official/banner4@3x.b2f8500.png') },
 ];
 
 export default function BannerCarousel() {
@@ -25,9 +20,7 @@ export default function BannerCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const offsetX = e.nativeEvent.contentOffset.x;
-    const idx = Math.round(offsetX / bannerWidth);
-    setActiveIndex(idx);
+    setActiveIndex(Math.round(e.nativeEvent.contentOffset.x / bannerWidth));
   };
 
   return (
@@ -39,41 +32,28 @@ export default function BannerCarousel() {
         onScroll={handleScroll}
         scrollEventThrottle={16}
         decelerationRate="fast"
-        snapToInterval={bannerWidth + 0}
+        snapToInterval={bannerWidth}
         contentContainerStyle={{ gap: 0 }}
       >
         {BANNERS.map((banner, index) => (
-          <TouchableOpacity key={index} activeOpacity={0.9} onPress={() => router.push({ pathname: '/article', params: { title: banner.title } } as any)}>
-            <LinearGradient
-              colors={[...banner.gradient]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
+          <TouchableOpacity
+            key={index}
+            activeOpacity={0.9}
+            onPress={() => router.push({ pathname: '/article', params: { title: banner.title } } as any)}
+          >
+            <ImageBackground
+              source={banner.image}
               style={[styles.banner, { width: bannerWidth }]}
-            >
-              <View style={styles.bannerContent}>
-                <Text style={styles.bannerTitle}>{banner.title}</Text>
-                <View style={styles.subtitlePill}>
-                  <Text style={styles.bannerSubtitle}>{banner.subtitle}</Text>
-                </View>
-              </View>
-              <View style={styles.bannerIcon}>
-                <MaterialCommunityIcons name="clipboard-text-clock-outline" size={60} color="rgba(255,255,255,0.2)" />
-              </View>
-            </LinearGradient>
+              imageStyle={{ borderRadius: 12 }}
+              resizeMode="cover"
+            />
           </TouchableOpacity>
         ))}
       </ScrollView>
 
-      {/* Dots */}
       <View style={styles.dots}>
         {BANNERS.map((_, index) => (
-          <View
-            key={index}
-            style={[
-              styles.dot,
-              index === activeIndex ? styles.dotActive : styles.dotInactive,
-            ]}
-          />
+          <View key={index} style={[styles.dot, index === activeIndex ? styles.dotActive : styles.dotInactive]} />
         ))}
       </View>
     </View>
@@ -81,58 +61,10 @@ export default function BannerCarousel() {
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
-    marginTop: 20,
-    paddingHorizontal: 16,
-  },
-  banner: {
-    borderRadius: 12,
-    padding: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-    minHeight: 110,
-  },
-  bannerContent: {
-    flex: 1,
-  },
-  bannerTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: Colors.white,
-    marginBottom: 10,
-  },
-  subtitlePill: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    borderRadius: 16,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    alignSelf: 'flex-start',
-  },
-  bannerSubtitle: {
-    fontSize: 13,
-    color: Colors.white,
-  },
-  bannerIcon: {
-    width: 80,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dots: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginTop: 12,
-    gap: 6,
-  },
-  dot: {
-    height: 4,
-    borderRadius: 2,
-  },
-  dotActive: {
-    width: 16,
-    backgroundColor: Colors.primary,
-  },
-  dotInactive: {
-    width: 6,
-    backgroundColor: '#D9D9D9',
-  },
+  wrapper: { marginTop: 16 },
+  banner: { height: 110, borderRadius: 12, overflow: 'hidden', marginHorizontal: 16 },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: 10 },
+  dot: { height: 4, borderRadius: 2 },
+  dotActive: { width: 16, backgroundColor: Colors.primary },
+  dotInactive: { width: 6, backgroundColor: '#D9D9D9' },
 });
