@@ -1,8 +1,9 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
+
+const CARD_BG = require('@/assets/official/important-bg.aeb7bef.png');
 
 export default function SpecialDeductionCard() {
   const router = useRouter();
@@ -10,7 +11,7 @@ export default function SpecialDeductionCard() {
   return (
     <View style={styles.wrapper}>
       <Text style={styles.sectionTitle}>重点服务推荐</Text>
-      <LinearGradient colors={['#5B9BF0', '#3D7BE8']} style={styles.card}>
+      <ImageBackground source={CARD_BG} style={styles.card} imageStyle={{ borderRadius: 12 }} resizeMode="stretch">
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>
             <View style={styles.fireBox}><Ionicons name="flame" size={14} color="#FFFFFF" /></View>
@@ -33,7 +34,7 @@ export default function SpecialDeductionCard() {
           <View style={styles.divider} />
           <Text style={styles.fillText}>我要填报</Text>
         </TouchableOpacity>
-      </LinearGradient>
+      </ImageBackground>
     </View>
   );
 }
@@ -41,7 +42,7 @@ export default function SpecialDeductionCard() {
 const styles = StyleSheet.create({
   wrapper: { paddingHorizontal: 16, marginTop: 18 },
   sectionTitle: { fontSize: 18, fontWeight: '700', color: Colors.textPrimary, marginBottom: 12 },
-  card: { borderRadius: 12, padding: 16, paddingBottom: 18 },
+  card: { height: 176, padding: 16, paddingTop: 14, justifyContent: 'space-between' },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   headerLeft: { flexDirection: 'row', alignItems: 'center' },
   fireBox: { width: 22, height: 22, borderRadius: 11, backgroundColor: '#F0503E', justifyContent: 'center', alignItems: 'center' },

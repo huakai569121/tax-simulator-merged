@@ -96,7 +96,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   cardTitle: {
-    fontSize: 14,
+    fontSize: 15,
+    lineHeight: 21,
     fontWeight: '600',
     color: Colors.textPrimary,
     marginBottom: 4,
