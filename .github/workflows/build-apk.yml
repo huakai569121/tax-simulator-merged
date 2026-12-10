@@ -29,10 +29,10 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Install RN deps (Expo picks compatible webview version)
+      - name: Install RN deps (Expo picks compatible native versions)
         run: |
           npm install --legacy-peer-deps
-          npx expo install react-native-webview
+          npx expo install react-native-webview @react-native-async-storage/async-storage
 
       - name: Expo prebuild (generate android project)
         run: npx expo prebuild --platform android --clean --no-install

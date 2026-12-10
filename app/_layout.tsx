@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import * as NativeSplashScreen from "expo-splash-screen";
 import CustomSplashScreen from "@/components/SplashScreen";
 import { View, StyleSheet } from "react-native";
+import { useDataStore } from "@/store/dataStore";
 
 NativeSplashScreen.preventAutoHideAsync();
 
@@ -21,6 +22,7 @@ export default function RootLayout() {
   const [appState, setAppState] = useState<AppState>("splash");
 
   useEffect(() => {
+    useDataStore.getState().hydrate();
     NativeSplashScreen.hideAsync();
   }, []);
 
@@ -35,6 +37,18 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="login" />
+          <Stack.Screen name="income-tax/index" />
+          <Stack.Screen name="income-tax/results" />
+          <Stack.Screen name="income-tax/detail" />
+          <Stack.Screen name="income-tax/form" />
+          <Stack.Screen name="employment" />
+          <Stack.Screen name="family" />
+          <Stack.Screen name="bank-card" />
+          <Stack.Screen name="deductions" />
+          <Stack.Screen name="about" />
+          <Stack.Screen name="feedback" />
+          <Stack.Screen name="vue-hub" />
+          <Stack.Screen name="vue-web" />
         </Stack>
         {appState === "splash" && (
           <CustomSplashScreen onDone={handleSplashDone} />

@@ -11,7 +11,7 @@ const SERVICES = [
     iconBg: Colors.iconBlueBg,
     iconColor: Colors.primary,
     iconName: 'file-document-outline' as const,
-    route: null, // 暂未实现
+    route: '/vue-web',
   },
   {
     title: '收入纳税明细',
@@ -20,7 +20,7 @@ const SERVICES = [
     iconBg: Colors.iconPurpleBg,
     iconColor: Colors.iconPurple,
     iconName: 'cash-multiple' as const,
-    route: '/income-tax',
+    route: '/income-tax/index',
   },
   {
     title: '纳税记录开具',
@@ -29,7 +29,7 @@ const SERVICES = [
     iconBg: Colors.iconTealBg,
     iconColor: Colors.iconTeal,
     iconName: 'file-certificate-outline' as const,
-    route: null, // 暂未实现
+    route: '/vue-web',
   },
   {
     title: '更多功能',
@@ -38,7 +38,7 @@ const SERVICES = [
     iconBg: Colors.iconBlueBg,
     iconColor: Colors.primary,
     iconName: 'view-grid-outline' as const,
-    route: null, // 暂未实现
+    route: '/vue-hub',
   },
 ];
 

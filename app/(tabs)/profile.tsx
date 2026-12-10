@@ -15,28 +15,41 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '@/constants/colors';
 import { FontSize, BorderRadius } from '@/constants/layout';
 import { useAuthStore } from '@/store/authStore';
+import { useDataStore } from '@/store/dataStore';
+import PressableItem from '@/components/PressableItem';
+import ActionSheet from '@/components/ActionSheet';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
-// Mock stats data for logged-in user
-const USER_STATS = {
-  familyMembers: 4,
-  employers: 2,
-  bankCards: 2,
-};
-
 const MENU_ITEMS = [
-  { icon: 'heart-outline', label: '切换关怀版' },
-  { icon: 'shield-checkmark-outline', label: '安全中心' },
-  { icon: 'bulb-outline', label: '帮助中心' },
-  { icon: 'headset-outline', label: '我要咨询' },
-  { icon: 'information-circle-outline', label: '关于&更新' },
+  { icon: 'heart-outline', label: '切换关怀版', route: '' },
+  { icon: 'shield-checkmark-outline', label: '安全中心', route: '' },
+  { icon: 'bulb-outline', label: '帮助中心', route: '' },
+  { icon: 'headset-outline', label: '我要咨询', route: '/feedback' },
+  { icon: 'information-circle-outline', label: '关于&更新', route: '/about' },
+  { icon: 'calculate-outline', label: '专项附加扣除', route: '/deductions' },
+  { icon: 'library-outline', label: 'Vue 版功能', route: '/vue-hub' },
 ];
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { isLoggedIn, user, clearAuth } = useAuthStore();
+  const { family, bankCards, upsertFamily, upsertBank } = useDataStore();
   const [idCardVisible, setIdCardVisible] = useState(false);
+  const [countTarget, setCountTarget] = useState<'family' | 'bank' | null>(null);
+
+  const USER_STATS = {
+    familyMembers: family.length,
+    employers: useDataStore.getState().employments.length,
+    bankCards: bankCards.length,
+  };
+
+  const addFamily = () => upsertFamily({
+    id: String(Date.now()), name: '某某某', relation: '子女', idCard: '000000000000000000',
+  });
+  const addBank = () => upsertBank({
+    id: String(Date.now()), bank: '中国工商银行', cardNo: '6222020000000000000',
+  });
 
   const handleLoginPress = () => {
     router.push('/login');
@@ -116,49 +129,41 @@ export default function ProfileScreen() {
           )}
         </View>
 
-        {/* Quick Actions Grid */}
+        {/* Quick Actions Grid: 单击进列表，长按改数量 */}
         <View style={styles.gridCard}>
           <View style={styles.gridRow}>
-            <View style={styles.gridItem}>
+            <PressableItem style={styles.gridItem} onPress={() => router.push('/family')} onLongPress={() => setCountTarget('family')}>
               <View style={[styles.gridIcon, { backgroundColor: '#FFF0F0' }]}>
                 <Ionicons name="home" size={28} color="#FF7A7A" />
               </View>
               <Text style={styles.gridLabel}>家庭成员</Text>
-              {isLoggedIn && (
-                <View style={styles.gridBadge}>
-                  <Text style={styles.gridBadgeText}>{USER_STATS.familyMembers}人</Text>
-                </View>
-              )}
-            </View>
-            <View style={styles.gridItem}>
+              {isLoggedIn && <View style={styles.gridBadge}><Text style={styles.gridBadgeText}>{USER_STATS.familyMembers}人</Text></View>}
+            </PressableItem>
+            <PressableItem style={styles.gridItem} onPress={() => router.push('/employment')}>
               <View style={[styles.gridIcon, { backgroundColor: '#FFF7E6' }]}>
                 <Ionicons name="briefcase" size={28} color="#FFA940" />
               </View>
               <Text style={styles.gridLabel}>任职受雇</Text>
-              {isLoggedIn && (
-                <View style={styles.gridBadge}>
-                  <Text style={styles.gridBadgeText}>{USER_STATS.employers}家</Text>
-                </View>
-              )}
-            </View>
-            <View style={styles.gridItem}>
+              {isLoggedIn && <View style={styles.gridBadge}><Text style={styles.gridBadgeText}>{USER_STATS.employers}家</Text></View>}
+            </PressableItem>
+            <PressableItem style={styles.gridItem} onPress={() => router.push('/bank-card')} onLongPress={() => setCountTarget('bank')}>
               <View style={[styles.gridIcon, { backgroundColor: '#E6FFFB' }]}>
                 <Ionicons name="card" size={28} color="#13C2C2" />
               </View>
               <Text style={styles.gridLabel}>银行卡</Text>
-              {isLoggedIn && (
-                <View style={styles.gridBadge}>
-                  <Text style={styles.gridBadgeText}>{USER_STATS.bankCards}张</Text>
-                </View>
-              )}
-            </View>
+              {isLoggedIn && <View style={styles.gridBadge}><Text style={styles.gridBadgeText}>{USER_STATS.bankCards}张</Text></View>}
+            </PressableItem>
           </View>
         </View>
 
         {/* Menu List */}
         <View style={styles.menuCard}>
-          {MENU_ITEMS.map((item, index) => (
-            <TouchableOpacity key={item.label} style={styles.menuItem}>
+          {MENU_ITEMS.map((item) => (
+            <TouchableOpacity
+              key={item.label}
+              style={styles.menuItem}
+              onPress={() => item.route && router.push(item.route as any)}
+            >
               <Ionicons name={item.icon as any} size={22} color={Colors.textPrimary} />
               <Text style={styles.menuText}>{item.label}</Text>
               <Ionicons name="chevron-forward" size={18} color={Colors.textTertiary} />
@@ -173,6 +178,26 @@ export default function ProfileScreen() {
           </TouchableOpacity>
         )}
       </ScrollView>
+
+      <ActionSheet
+        visible={!!countTarget}
+        title={countTarget === 'family' ? '修改家庭成员数量' : '修改银行卡数量'}
+        onClose={() => setCountTarget(null)}
+        actions={[
+          { label: '新增一条', onPress: () => (countTarget === 'family' ? addFamily() : addBank()) },
+          {
+            label: '减少一条',
+            danger: true,
+            onPress: () => {
+              if (countTarget === 'family' && family.length > 1) {
+                useDataStore.getState().deleteFamily(family[family.length - 1].id);
+              } else if (countTarget === 'bank' && bankCards.length > 1) {
+                useDataStore.getState().deleteBank(bankCards[bankCards.length - 1].id);
+              }
+            },
+          },
+        ]}
+      />
     </SafeAreaView>
   );
 }
