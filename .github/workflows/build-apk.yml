@@ -1,9 +1,9 @@
-name: Build merged APK
+name: Build Vue tax app APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [vue-tax-app]
 
 jobs:
   build:
@@ -16,8 +16,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: vue-src/package-lock.json
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -25,55 +23,28 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Cache Gradle dependencies
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            android/.gradle
-            android/app/build
-          key: gradle-${{ runner.os }}-${{ hashFiles('package.json', 'yarn.lock') }}
-          restore-keys: gradle-${{ runner.os }}-
-
-      - name: Cache npm (root deps)
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: npm-root-${{ runner.os }}-${{ hashFiles('package.json') }}
-          restore-keys: npm-root-${{ runner.os }}-
-
-      - name: Install Vue deps and build
-        working-directory: vue-src
+      - name: Install deps
         run: |
-          npm ci --legacy-peer-deps
-          npm run build
+          npm install -g pnpm@8
+          pnpm install --no-frozen-lockfile
 
-      - name: Install RN deps (single pass, versions pinned in package.json)
-        run: npm install --legacy-peer-deps
+      - name: Build Vue H5
+        run: pnpm run build
 
-      - name: Expo prebuild (generate android project)
-        run: npx expo prebuild --platform android --clean --no-install
-
-      - name: Inject Vue build into native assets
+      - name: Add Capacitor Android platform
         run: |
-          mkdir -p android/app/src/main/assets/vue-dist
-          if [ -f vue-src/dist/index.html ]; then
-            cp -R vue-src/dist/. android/app/src/main/assets/vue-dist/
-          else
-            echo "Vue dist missing, using committed fallback assets"
-            cp -R vue-web-assets/. android/app/src/main/assets/vue-dist/
-          fi
+          pnpm exec cap add android
+          pnpm exec cap sync android
 
       - name: Build release APK
         working-directory: android
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleRelease --parallel --build-cache
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: merged-tax-app-apk
-          path: android/app/build/outputs/apk/release/*.apk
+          name: vue-tax-app-apk
+          path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

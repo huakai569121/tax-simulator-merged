@@ -1,0 +1,7 @@
+{
+  "appId": "com.laixianxu.taxapp",
+  "appName": "个人所得税",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": true }
+}
